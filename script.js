@@ -15,31 +15,6 @@ if (menuToggle && siteNav) {
   });
 }
 
-// Project category filtering
-const filterButtons = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const selected = button.dataset.filter;
-
-    filterButtons.forEach((btn) => {
-      const active = btn === button;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-
-    projectCards.forEach((card) => {
-      const categories = (card.dataset.category || '').split(' ');
-      const show = selected === 'all' || categories.includes(selected);
-      card.classList.toggle('is-hidden', !show);
-      if (show) {
-        card.classList.add('visible');
-      }
-    });
-  });
-});
-
 // Subtle scroll-reveal for cards and timeline items
 const revealTargets = document.querySelectorAll(
   '.timeline-item, .project-card, .achievement-card, .skill-card, .edu-card, .fact-box'

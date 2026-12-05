@@ -575,36 +575,6 @@ p {
   gap: 20px;
 }
 
-.filter-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.filter-btn {
-  padding: 8px 14px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.filter-btn:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.filter-btn.active {
-  color: #04101d;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -625,16 +595,6 @@ p {
   transform: translateY(-2px);
   border-color: rgba(56, 189, 248, 0.4);
   box-shadow: var(--shadow-card);
-}
-
-.project-card.featured {
-  grid-column: span 2;
-  background: linear-gradient(145deg, rgba(20, 30, 53, 0.95), rgba(11, 17, 32, 0.98));
-  border-color: rgba(56, 189, 248, 0.28);
-}
-
-.project-card.is-hidden {
-  display: none;
 }
 
 .project-top {
@@ -937,10 +897,6 @@ p {
   .skills-grid,
   .edu-grid {
     grid-template-columns: 1fr;
-  }
-
-  .project-card.featured {
-    grid-column: span 1;
   }
 
   .hero-visual {
