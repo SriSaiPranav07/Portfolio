@@ -1,1 +1,88 @@
-const menu=document.querySelector('.menu');const nav=document.querySelector('nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('.site-nav');
+
+if (menuToggle && siteNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  siteNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+// Project category filtering
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const selected = button.dataset.filter;
+
+    filterButtons.forEach((btn) => {
+      const active = btn === button;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    projectCards.forEach((card) => {
+      const categories = (card.dataset.category || '').split(' ');
+      const show = selected === 'all' || categories.includes(selected);
+      card.classList.toggle('is-hidden', !show);
+      if (show) {
+        card.classList.add('visible');
+      }
+    });
+  });
+});
+
+// Subtle scroll-reveal for cards and timeline items
+const revealTargets = document.querySelectorAll(
+  '.timeline-item, .project-card, .achievement-card, .skill-card, .edu-card, .fact-box'
+);
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+
+  revealTargets.forEach((el) => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+}
+
+// Active nav link highlighting on scroll
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.site-nav a');
+
+const updateActiveNav = () => {
+  const scrollPos = window.scrollY + 120;
+  let currentId = '';
+
+  sections.forEach((sec) => {
+    if (scrollPos >= sec.offsetTop) {
+      currentId = sec.id;
+    }
+  });
+
+  navLinks.forEach((link) => {
+    const target = link.getAttribute('href')?.slice(1);
+    link.classList.toggle('active', target === currentId);
+  });
+};
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
