@@ -41,25 +41,6 @@ if (hamburger && navLinksList) {
   });
 }
 
-// Rotating blur-flip role text in Hero (matching reference yD animation)
-const flipWordEl = document.getElementById('flip-word');
-if (flipWordEl) {
-  const roles = [
-    'AI&ML Student',
-    'AIML Engineer'
-  ];
-  let idx = 0;
-
-  setInterval(() => {
-    flipWordEl.classList.add('switching');
-    setTimeout(() => {
-      idx = (idx + 1) % roles.length;
-      flipWordEl.textContent = roles[idx];
-      flipWordEl.classList.remove('switching');
-    }, 320);
-  }, 2200);
-}
-
 // Subtle floating starfield particles on dark background
 const canvas = document.getElementById('starfield');
 if (canvas) {
