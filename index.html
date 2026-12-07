@@ -1,680 +1,518 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A. Sri Sai Pranav — AI/ML Engineer & Computer Science Student building explainable machine learning systems, computer vision models, and full-stack web applications.">
-  <title>A. Sri Sai Pranav | AI/ML Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="A. Sri Sai Pranav | AI & ML Student at Vaagdevi College of Engineering | Web Developer & Aspiring AI/ML Engineer">
+  <title>Sri Sai Pranav | CSE (AI&amp;ML) | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home">
-        <span class="brand-mark">SP</span>
-        <span>A. Sri Sai Pranav</span>
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand-logo" href="https://github.com/SriSaiPranav07" target="_blank" rel="noreferrer" aria-label="GitHub profile link">
+        <span class="accent-bracket">&lt;</span> Sri Sai Pranav <span class="accent-bracket">/&gt;</span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-mobile-controls">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a class="nav-mobile-only" href="#contact">Contact</a>
-        <a class="nav-mobile-only" target="_blank" rel="noreferrer" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4">Resume ↗</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="btn btn-ghost btn-sm" target="_blank" rel="noreferrer" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4">
-          Resume
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a class="btn btn-primary btn-sm" href="#contact">Connect</a>
+        <button class="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+
+      <ul class="nav-links">
+        <li>
+          <a href="#home" class="nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+            About
+          </a>
+        </li>
+        <li>
+          <a href="#experience" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Experience
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            Skills
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="#achievements" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M18 2H6v7a6 6 0 0 0 12 0V2Z"/><path d="M4 22h16"/></svg>
+            Achievements
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contact
+          </a>
+        </li>
+        <li>
+          <a href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4" target="_blank" rel="noreferrer" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+            Resume
+          </a>
+        </li>
+        <li class="nav-theme-desktop">
+          <button class="theme-toggle" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </li>
+      </ul>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            Open to AI/ML &amp; Software Engineering Internships
+    <!-- Hero / Intro (matching reference intro style) -->
+    <section id="home" class="hero-section">
+      <div class="hero-container">
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <h1 class="hero-hello">Hello !! <span class="wave-emoji" aria-hidden="true">👋</span></h1>
+            <h2 class="hero-iam">I am <b class="hero-name-bold">Sri Sai Pranav</b> ,</h2>
+            <h3 class="hero-flip-wrap">
+              <span id="flip-word" class="hero-flip-word">CSE-AIML Student</span>
+            </h3>
           </div>
 
-          <h1 class="hero-name">A. Sri Sai Pranav</h1>
-
-          <div class="hero-role" aria-live="polite">
-            <span id="typed-role">AI &amp; Machine Learning Engineer</span><span class="role-cursor" aria-hidden="true">|</span>
+          <div class="hero-mascot" aria-hidden="true">
+            <!-- Clean stylized developer waving illustration matching reference layout -->
+            <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="wave-svg">
+              <defs>
+                <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.22"/>
+                  <stop offset="65%" stop-color="#3b82f6" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="160" cy="160" r="142" fill="url(#auraGrad)"/>
+              <circle cx="160" cy="160" r="126" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="6 8" stroke-width="1.5"/>
+              <!-- Desk / Laptop silhouette -->
+              <rect x="74" y="218" width="172" height="12" rx="6" fill="#27272a"/>
+              <path d="M98 164h124a8 8 0 0 1 8 8v46H90v-46a8 8 0 0 1 8-8Z" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+              <rect x="104" y="176" width="112" height="32" rx="4" fill="#09090b"/>
+              <path d="M142 186l-9 6 9 6M178 186l9 6-9 6M164 184l-8 16" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Character torso & head -->
+              <path d="M116 164c0-26 20-40 44-40s44 14 44 40" fill="#ef4444" fill-opacity="0.9"/>
+              <circle cx="160" cy="96" r="30" fill="#fde68a"/>
+              <path d="M130 92c2-20 18-30 32-30 16 0 28 11 28 30-8-8-18-11-30-11-12 0-22 3-30 11Z" fill="#18181b"/>
+              <circle cx="150" cy="97" r="3" fill="#18181b"/>
+              <circle cx="170" cy="97" r="3" fill="#18181b"/>
+              <path d="M152 108c4 4 12 4 16 0" stroke="#18181b" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Waving hand -->
+              <g class="waving-hand">
+                <path d="M214 146c14-14 26-34 30-46 3-7 13-3 10 5-4 13-16 33-28 47" stroke="#fde68a" stroke-width="14" stroke-linecap="round"/>
+                <circle cx="251" cy="100" r="11" fill="#fde68a"/>
+                <path d="M268 88c5 4 7 10 5 16M276 92c4 4 5 10 3 15" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Floating code tags -->
+              <rect x="44" y="84" width="52" height="24" rx="8" fill="#18181b" stroke="#3f3f46"/>
+              <text x="70" y="100" text-anchor="middle" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AI/ML</text>
+              <rect x="224" y="170" width="58" height="24" rx="8" fill="#18181b" stroke="#3f3f46"/>
+              <text x="253" y="186" text-anchor="middle" fill="#3b82f6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Python</text>
+            </svg>
           </div>
-
-          <p class="hero-lead">
-            3rd-year Artificial Intelligence &amp; Machine Learning student at <strong>Vaagdevi College of Engineering</strong>.
-            I build explainable machine learning systems, computer vision diagnostics, NLP threat classifiers, and
-            full-stack TypeScript web platforms backed by automated testing.
-          </p>
-
-          <div class="hero-stack" aria-label="Core technologies">
-            <span>Python</span>
-            <span>TensorFlow</span>
-            <span>XGBoost</span>
-            <span>Scikit-Learn</span>
-            <span>FastAPI</span>
-            <span>React / TypeScript</span>
-          </div>
-
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">
-              View Projects
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn-outline" target="_blank" rel="noreferrer" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4">
-              Download Resume
-            </a>
-          </div>
-
-          <div class="hero-stat-chips" aria-label="Verified highlights">
-            <div class="stat-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <div>
-                <strong>8</strong>
-                <span>Public Repositories</span>
-              </div>
-            </div>
-            <div class="stat-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-              <div>
-                <strong>104+</strong>
-                <span>Automated Tests</span>
-              </div>
-            </div>
-            <div class="stat-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-              <div>
-                <strong>98.45%</strong>
-                <span>Peak NLP Accuracy</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-links">
-            <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-              GitHub
-            </a>
-            <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sri-sai-pranav-8ba1a8324/">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              LinkedIn
-            </a>
-            <a target="_blank" rel="noreferrer" href="https://spamsms-emailclassifier.streamlit.app">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-              Live Demo
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <svg class="neural-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="neuralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
-                <stop offset="50%" stop-color="#818cf8" stop-opacity="0.7"/>
-                <stop offset="100%" stop-color="#c084fc" stop-opacity="0.85"/>
-              </linearGradient>
-              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-                <stop offset="60%" stop-color="#818cf8" stop-opacity="0.08"/>
-                <stop offset="100%" stop-color="#070b14" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="180" cy="180" r="150" fill="url(#coreGlow)"/>
-            <circle cx="180" cy="180" r="130" stroke="url(#neuralGrad)" stroke-opacity="0.22" stroke-dasharray="4 6"/>
-            <circle cx="180" cy="180" r="84" stroke="url(#neuralGrad)" stroke-opacity="0.28"/>
-            <!-- Connections -->
-            <g stroke="url(#neuralGrad)" stroke-width="1.4" stroke-opacity="0.55">
-              <line x1="180" y1="180" x2="180" y2="50"/>
-              <line x1="180" y1="180" x2="293" y2="115"/>
-              <line x1="180" y1="180" x2="293" y2="245"/>
-              <line x1="180" y1="180" x2="180" y2="310"/>
-              <line x1="180" y1="180" x2="67" y2="245"/>
-              <line x1="180" y1="180" x2="67" y2="115"/>
-              <line x1="180" y1="50" x2="293" y2="115"/>
-              <line x1="293" y1="115" x2="293" y2="245"/>
-              <line x1="293" y1="245" x2="180" y2="310"/>
-              <line x1="180" y1="310" x2="67" y2="245"/>
-              <line x1="67" y1="245" x2="67" y2="115"/>
-              <line x1="67" y1="115" x2="180" y2="50"/>
-              <line x1="180" y1="96" x2="253" y2="222"/>
-              <line x1="253" y1="222" x2="107" y2="222"/>
-              <line x1="107" y1="222" x2="180" y2="96"/>
-            </g>
-            <!-- Outer nodes -->
-            <circle cx="180" cy="50" r="6" fill="#38bdf8"/>
-            <circle cx="293" cy="115" r="5" fill="#818cf8"/>
-            <circle cx="293" cy="245" r="6" fill="#c084fc"/>
-            <circle cx="180" cy="310" r="5" fill="#38bdf8"/>
-            <circle cx="67" cy="245" r="6" fill="#818cf8"/>
-            <circle cx="67" cy="115" r="5" fill="#c084fc"/>
-            <!-- Inner nodes -->
-            <circle cx="180" cy="96" r="4.5" fill="#bae6fd"/>
-            <circle cx="253" cy="222" r="4.5" fill="#c7d2fe"/>
-            <circle cx="107" cy="222" r="4.5" fill="#e9d5ff"/>
-            <!-- Core node -->
-            <circle class="pulse-node" cx="180" cy="180" r="10" fill="url(#neuralGrad)"/>
-            <circle cx="180" cy="180" r="18" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
-          </svg>
         </div>
       </div>
+
+      <p class="dark-hint">Please enable <b>DARK</b> mode for pleasant surprise</p>
     </section>
 
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">01 / PROFILE</span>
-          <h2>Engineering Philosophy &amp; Focus</h2>
-        </div>
-
+    <!-- About Me -->
+    <section id="about" class="about-section">
+      <div class="section-container">
         <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              I focus on bridging machine learning research with reliable, user-facing software. Across clinical triage,
-              customer churn economics, cybersecurity NLP, agricultural computer vision, and institutional analytics, I
-              emphasize <strong>data-leakage prevention</strong>, <strong>probability calibration</strong>, and
-              <strong>human-interpretable model explanations</strong>.
-            </p>
-            <p>
-              Rather than stopping at notebooks, I package models into multi-page Streamlit applications, FastAPI
-              backends, and React/TypeScript web platforms backed by GitHub Actions CI and Pytest test suites.
-            </p>
+          <div class="about-illustration" aria-hidden="true">
+            <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="about-svg">
+              <rect x="30" y="34" width="300" height="214" rx="16" fill="#09090b" stroke="#27272a" stroke-width="2"/>
+              <circle cx="56" cy="56" r="5" fill="#ef4444"/>
+              <circle cx="74" cy="56" r="5" fill="#f59e0b"/>
+              <circle cx="92" cy="56" r="5" fill="#10b981"/>
+              <line x1="30" y1="76" x2="330" y2="76" stroke="#27272a" stroke-width="1.5"/>
+              <text x="52" y="108" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="13">class</text>
+              <text x="100" y="108" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="13">SriSaiPranav:</text>
+              <text x="68" y="136" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">branch = "CSE (AI &amp; ML)"</text>
+              <text x="68" y="162" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">focus = ["ML", "CV", "NLP", "Web"]</text>
+              <text x="68" y="188" fill="#3b82f6" font-family="JetBrains Mono, monospace" font-size="12">stack = ["Python", "TF", "React"]</text>
+              <text x="68" y="214" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="12">status = "Open to Internships"</text>
+              <rect x="92" y="264" width="176" height="28" rx="14" fill="#18181b" stroke="#27272a"/>
+              <text x="180" y="282" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11">Vaagdevi College of Engg.</text>
+            </svg>
           </div>
 
-          <div class="profile-facts">
-            <div class="fact-box">
-              <span class="fact-label">CURRENT ROLE</span>
-              <strong>3rd-Year B.Tech Student (AI &amp; ML)</strong>
-              <small>Vaagdevi College of Engineering</small>
-            </div>
-            <div class="fact-box">
-              <span class="fact-label">CORE SPECIALIZATION</span>
-              <strong>Applied ML, Computer Vision &amp; NLP</strong>
-              <small>SHAP · LIME · Grad-CAM · Scikit-Learn · TensorFlow</small>
-            </div>
-            <div class="fact-box">
-              <span class="fact-label">APPLICATION STACK</span>
-              <strong>Full-Stack &amp; ML Deployment</strong>
-              <small>Streamlit · FastAPI · React · TypeScript · Express · Prisma</small>
-            </div>
+          <div class="about-card">
+            <h2 class="section-title-chalk">About me :</h2>
+            <p class="about-serif">
+              I am a third-year Computer Science &amp; Engineering student specializing in
+              <b class="highlight-blue">Artificial Intelligence and Machine Learning</b>
+              at Vaagdevi College of Engineering.
+              <br><br>
+              My passion for programming fuels my work in <b>Python, TensorFlow, XGBoost, and Scikit-Learn</b>, where I
+              enjoy building explainable ML pipelines, computer vision diagnostics, and NLP threat classifiers. I also
+              have a strong interest in <b class="highlight-blue">Full-Stack Web Development</b> using React,
+              TypeScript, FastAPI, Express, and Prisma.
+              <br><br>
+              Currently, I am focused on advancing my skills in <b>Applied AI, MLOps, and Production Web Engineering</b>,
+              backing my applications with automated Pytest suites and CI/CD pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="profiles-block">
+          <h3 class="section-subtitle-chalk">Profiles &amp; Resume :</h3>
+          <div class="profile-pills">
+            <a class="profile-pill" href="https://github.com/SriSaiPranav07" target="_blank" rel="noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
+            </a>
+            <a class="profile-pill" href="https://www.linkedin.com/in/sri-sai-pranav-8ba1a8324/" target="_blank" rel="noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+            <a class="profile-pill" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4" target="_blank" rel="noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+              Resume
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Experience -->
-    <section class="section section-alt" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">02 / EXPERIENCE</span>
-          <h2>Internships &amp; Applied Engineering</h2>
-          <p class="section-sub">Hands-on delivery across AI mentorship capstones and Python automation.</p>
-        </div>
+    <section id="experience" class="exp-section">
+      <div class="section-container">
+        <h2 class="section-title-chalk centered">Experience :</h2>
 
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-badge">AI / ML CAPSTONE &amp; PROJECT TRACK</span>
-              <span class="timeline-org">Zelvora Technologies</span>
+        <div class="exp-grid">
+          <article class="glass-card">
+            <div class="card-meta-row">
+              <span class="badge-accent">AI / ML CAPSTONE &amp; PROJECT TRACK</span>
+              <span class="org-label">Zelvora Technologies</span>
             </div>
-            <div class="timeline-body">
-              <h3>AI / ML Project Mentee</h3>
-              <ul>
-                <li>Engineered <strong>CropGuardians AI</strong> for the Zelvora Week 2 AI Project: an ultralight MobileNetV2 (&alpha;=0.35, 4.07 MB) crop disease detector featuring MD5 hash deduplication, 25–45 ms CPU inference, and 12 automated Pytest cases.</li>
-                <li>Delivered <strong>MediAssist</strong> for the Mandatory Mentor Capstone Challenge: a multi-model clinical decision support system integrating NLP symptom triage, MobileNetV2 chest X-ray screening with Grad-CAM saliency maps, and structured 10-second clinician explanations.</li>
-                <li>Enforced strict zero-leakage evaluation practices, transparent model cards, and 26/26 passing laboratory boundary verification tests.</li>
-              </ul>
-              <div class="tag-list">
-                <span>TensorFlow</span><span>MobileNetV2</span><span>Grad-CAM</span><span>LIME</span><span>Streamlit</span><span>Pytest</span>
-              </div>
+            <h3>AI / ML Project Mentee</h3>
+            <ul>
+              <li>Engineered <strong>CropGuardians AI</strong> for the Zelvora Week 2 AI Project: an ultralight MobileNetV2 (&alpha;=0.35, 4.07 MB) crop disease detector with MD5 hash deduplication, 25–45 ms CPU inference, and 12 Pytest tests.</li>
+              <li>Delivered <strong>MediAssist</strong> for the Mandatory Mentor Capstone Challenge: a multi-model clinical decision support system integrating NLP symptom triage, MobileNetV2 chest X-ray screening with Grad-CAM saliency maps, and 10-second clinician explanations.</li>
+            </ul>
+            <div class="tag-row">
+              <span>TensorFlow</span><span>MobileNetV2</span><span>Grad-CAM</span><span>LIME</span><span>Streamlit</span><span>Pytest</span>
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-badge">CERTIFIED INTERNSHIP</span>
-              <span class="timeline-org">CodeAlpha</span>
+          <article class="glass-card">
+            <div class="card-meta-row">
+              <span class="badge-accent">CERTIFIED INTERNSHIP</span>
+              <span class="org-label">CodeAlpha</span>
             </div>
-            <div class="timeline-body">
-              <h3>Python Programming Intern</h3>
-              <ul>
-                <li>Completed certified Python development internship delivering practical CLI and workflow automation utilities.</li>
-                <li>Built a File Automation Script, Stock Portfolio Tracker, and interactive Hangman Game, reinforcing modular code structure, file I/O, and Git workflows.</li>
-              </ul>
-              <div class="tag-list">
-                <span>Python</span><span>File Automation</span><span>Data Handling</span><span>Git</span>
-              </div>
+            <h3>Python Programming Intern</h3>
+            <ul>
+              <li>Completed certified Python programming internship delivering modular CLI and workflow automation tools.</li>
+              <li>Built a File Automation Script, Stock Portfolio Tracker, and interactive Hangman Game, strengthening Python architecture, file I/O, and Git workflows.</li>
+            </ul>
+            <div class="tag-row">
+              <span>Python</span><span>File Automation</span><span>Data Handling</span><span>Git</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head projects-header">
-          <div>
-            <span class="section-kicker">03 / ALL PROJECTS</span>
-            <h2>GitHub Projects &amp; Systems</h2>
-            <p class="section-sub">All repositories across healthcare AI, predictive analytics, cybersecurity NLP, computer vision, full-stack web engineering, and Python automation.</p>
+    <!-- Skills (matching What I Know : / Tools :) -->
+    <section id="skills" class="skills-section">
+      <div class="section-container">
+        <h2 class="section-title-chalk centered">What I Know :</h2>
+
+        <div class="skill-rows">
+          <div class="skill-dock">
+            <div class="skill-badge" data-tooltip="Python 3.11"><span class="sb-abbr py">Py</span><span>Python</span></div>
+            <div class="skill-badge" data-tooltip="TensorFlow &amp; Keras"><span class="sb-abbr tf">TF</span><span>TensorFlow</span></div>
+            <div class="skill-badge" data-tooltip="Scikit-Learn"><span class="sb-abbr sk">SK</span><span>Scikit-Learn</span></div>
+            <div class="skill-badge" data-tooltip="XGBoost"><span class="sb-abbr xg">XG</span><span>XGBoost</span></div>
+            <div class="skill-badge" data-tooltip="SHAP / LIME / Grad-CAM"><span class="sb-abbr xa">XAI</span><span>Explainable AI</span></div>
           </div>
 
-          <a class="btn btn-outline btn-sm" target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07?tab=repositories">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            All Repositories on GitHub ↗
+          <div class="skill-dock">
+            <div class="skill-badge" data-tooltip="NumPy &amp; Pandas"><span class="sb-abbr np">NP</span><span>NumPy · Pandas</span></div>
+            <div class="skill-badge" data-tooltip="SciPy &amp; Audio DSP"><span class="sb-abbr sp">SP</span><span>SciPy · Plotly</span></div>
+            <div class="skill-badge" data-tooltip="Streamlit Dashboards"><span class="sb-abbr st">ST</span><span>Streamlit</span></div>
+            <div class="skill-badge" data-tooltip="FastAPI REST"><span class="sb-abbr fa">FA</span><span>FastAPI</span></div>
+            <div class="skill-badge" data-tooltip="SQL &amp; Prisma"><span class="sb-abbr sq">DB</span><span>SQL · Prisma</span></div>
+          </div>
+
+          <div class="skill-dock">
+            <div class="skill-badge" data-tooltip="React 19"><span class="sb-abbr rc">Re</span><span>React 19</span></div>
+            <div class="skill-badge" data-tooltip="TypeScript"><span class="sb-abbr ts">TS</span><span>TypeScript</span></div>
+            <div class="skill-badge" data-tooltip="Express.js"><span class="sb-abbr ex">Ex</span><span>Express</span></div>
+            <div class="skill-badge" data-tooltip="HTML5 &amp; CSS3"><span class="sb-abbr wb">UI</span><span>HTML5 · CSS3</span></div>
+          </div>
+        </div>
+
+        <h3 class="section-title-chalk centered tools-heading">Tools :</h3>
+        <div class="skill-dock">
+          <div class="skill-badge" data-tooltip="Git Version Control"><span class="sb-abbr gt">Git</span><span>Git</span></div>
+          <div class="skill-badge" data-tooltip="GitHub &amp; Actions CI"><span class="sb-abbr gh">GH</span><span>GitHub Actions</span></div>
+          <div class="skill-badge" data-tooltip="Pytest Automated Testing"><span class="sb-abbr pt">PT</span><span>Pytest</span></div>
+          <div class="skill-badge" data-tooltip="VS Code"><span class="sb-abbr vs">VS</span><span>VS Code</span></div>
+          <div class="skill-badge" data-tooltip="Google Colab"><span class="sb-abbr gc">Co</span><span>Google Colab</span></div>
+          <div class="skill-badge" data-tooltip="Netlify &amp; Vercel"><span class="sb-abbr nv">CD</span><span>Netlify · Vercel</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (all 8 GitHub repos with hover glow + GitHub links) -->
+    <section id="projects" class="projects-section">
+      <div class="section-container">
+        <div class="projects-top-bar">
+          <h2 class="section-title-chalk centered">Projects</h2>
+          <a class="all-repos-link" href="https://github.com/SriSaiPranav07?tab=repositories" target="_blank" rel="noreferrer">
+            All GitHub Repositories ↗
           </a>
         </div>
 
         <div class="projects-grid">
-          <!-- MediAssist -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Healthcare AI · Multi-Modal</span>
-              <span class="project-badge">26 Pytest Passed</span>
+          <!-- 1. MediAssist -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Healthcare AI</span>
+              <span class="pin-badge">26 Pytest</span>
             </div>
-            <h3>MediAssist — Clinical Decision Support System</h3>
-            <p>
-              Multi-model healthcare AI combining NLP symptom triage with deterministic red-flag overrides, MobileNetV2 chest
-              X-ray screening with Grad-CAM heatmaps, Tietz/Harrison lab interpretation rules, and 10-second clinician explanations.
-            </p>
-            <div class="project-metrics">
-              <span><strong>0.773</strong> Macro ROC-AUC (Triage)</span>
-              <span><strong>6</strong> Thoracic Pathologies</span>
-              <span><strong>8-Page</strong> Streamlit UI</span>
+            <h3>MediAssist — Clinical Support</h3>
+            <p class="pin-desc">Multi-model healthcare AI for NLP symptom triage, MobileNetV2 chest X-ray screening with Grad-CAM, Tietz/Harrison lab rules, and 10-second clinician explanations.</p>
+            <div class="tag-row">
+              <span>Python</span><span>TensorFlow</span><span>Grad-CAM</span><span>LIME</span><span>Streamlit</span>
             </div>
-            <div class="tag-list">
-              <span>Python 3.11</span><span>TensorFlow</span><span>Scikit-Learn</span><span>LIME</span><span>Grad-CAM</span><span>Plotly</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/mediassist-ai-clinical-support-24-7">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://github.com/SriSaiPranav07/mediassist-ai-clinical-support-24-7" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- Customer Churn -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Predictive Analytics · XAI</span>
-              <span class="project-badge">GitHub Actions CI</span>
+          <!-- 2. Customer Churn -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Predictive Analytics</span>
+              <span class="pin-badge">0.8487 ROC-AUC</span>
             </div>
-            <h3>Customer Churn Intelligence &amp; Retention System</h3>
-            <p>
-              End-to-end churn platform on IBM Telco data using 5-fold stratified CV, isotonic probability calibration,
-              SHAP TreeExplainer attribution, gender/senior fairness audits, batch CSV scoring, and expected-value retention targeting.
-            </p>
-            <div class="project-metrics">
-              <span><strong>0.8487</strong> CV ROC-AUC (XGBoost)</span>
-              <span><strong>17</strong> Pytest Tests</span>
-              <span><strong>7-Page</strong> Dashboard</span>
+            <h3>Customer Churn Intelligence</h3>
+            <p class="pin-desc">End-to-end churn prediction on IBM Telco data using XGBoost, isotonic calibration, SHAP TreeExplainer, fairness audits, batch CSV scoring, and retention EV targeting.</p>
+            <div class="tag-row">
+              <span>XGBoost</span><span>SHAP</span><span>Scikit-Learn</span><span>Streamlit</span>
             </div>
-            <div class="tag-list">
-              <span>XGBoost</span><span>Random Forest</span><span>SHAP</span><span>Scikit-Learn</span><span>Streamlit</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/customer-churn-intelligence">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://github.com/SriSaiPranav07/customer-churn-intelligence" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- SpamShield -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">NLP &amp; Cybersecurity</span>
-              <span class="project-badge badge-live-green">Live Deployed</span>
+          <!-- 3. SpamShield AI -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">NLP &amp; Security</span>
+              <span class="pin-badge live-pill">98.45% Acc · Live</span>
             </div>
-            <h3>SpamShield AI v2.1 — SMS &amp; Email Classifier</h3>
-            <p>
-              SOC-themed threat detection app powered by leakage-free Scikit-Learn pipelines (TF-IDF + Calibrated Linear SVM
-              &amp; Multinomial Naive Bayes), interactive threshold tuning (&tau; &isin; [0.20, 0.80]), model cards, and batch CSV/TSV export.
-            </p>
-            <div class="project-metrics">
-              <span><strong>98.45%</strong> Test Accuracy</span>
-              <span><strong>0.9957</strong> ROC-AUC</span>
-              <span><strong>49/49</strong> Tests Passed</span>
+            <h3>SpamShield AI v2.1</h3>
+            <p class="pin-desc">SOC-themed SMS &amp; email threat classifier powered by TF-IDF + Calibrated Linear SVM (0.9957 ROC-AUC) &amp; Naive Bayes with dynamic threshold tuning and 49 tests.</p>
+            <div class="tag-row">
+              <span>Scikit-Learn</span><span>TF-IDF</span><span>Linear SVM</span><span>Streamlit</span>
             </div>
-            <div class="tag-list">
-              <span>Scikit-Learn</span><span>TF-IDF</span><span>Linear SVM</span><span>Naive Bayes</span><span>Streamlit</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/spam_sms-email_classifier">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
-              <a class="link-highlight" target="_blank" rel="noreferrer" href="https://spamsms-emailclassifier.streamlit.app">
-                Live App
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://spamsms-emailclassifier.streamlit.app" target="_blank" rel="noreferrer" class="link-live">View Site ↗</a>
+              <a href="https://github.com/SriSaiPranav07/spam_sms-email_classifier" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- CropGuardians -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Computer Vision · Agri-Tech</span>
-              <span class="project-badge">Zelvora Week 2</span>
+          <!-- 4. CropGuardians -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Computer Vision</span>
+              <span class="pin-badge">4.07 MB CNN</span>
             </div>
-            <h3>CropGuardians AI — Plant Disease Detection</h3>
-            <p>
-              Mobile-friendly foliar disease diagnostic tool using ultralight MobileNetV2 (&alpha;=0.35) transfer learning,
-              MD5 hash deduplication to prevent split leakage, low-confidence early warnings (&lt;60%), and agronomic care guidance.
-            </p>
-            <div class="project-metrics">
-              <span><strong>4.07 MB</strong> Model Size</span>
-              <span><strong>25–45 ms</strong> CPU Latency</span>
-              <span><strong>12</strong> Unit Tests</span>
+            <h3>CropGuardians AI</h3>
+            <p class="pin-desc">Ultralight MobileNetV2 (&alpha;=0.35) plant foliar disease diagnostic platform with MD5 hash deduplication, 25–45 ms CPU inference, and agronomic care guidance.</p>
+            <div class="tag-row">
+              <span>TensorFlow</span><span>MobileNetV2</span><span>Streamlit</span><span>Pytest</span>
             </div>
-            <div class="tag-list">
-              <span>TensorFlow 2.21</span><span>Keras</span><span>MobileNetV2</span><span>Streamlit</span><span>Pillow</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/CropGuardians">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://github.com/SriSaiPranav07/CropGuardians" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- VoiceGuard AI -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Audio Signal Processing · Full-Stack</span>
-              <span class="project-badge">SIH 2026 Prototype</span>
+          <!-- 5. VoiceGuard AI -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Audio Threat AI</span>
+              <span class="pin-badge">SIH 2026</span>
             </div>
-            <h3>VoiceGuard AI — Voice Threat Analysis</h3>
-            <p>
-              Smart India Hackathon (SIH) 2026 prototype for detecting voice-cloning and replay indicators. Supports multi-format
-              audio uploads, live microphone WAV chunk streaming, MFCC/spectral acoustic checks, and jsPDF incident reporting.
-            </p>
-            <div class="project-metrics">
-              <span><strong>React 19</strong> + Vite UI</span>
-              <span><strong>FastAPI</strong> Audio API</span>
-              <span><strong>8+</strong> Audio Formats</span>
+            <h3>VoiceGuard AI</h3>
+            <p class="pin-desc">Smart India Hackathon 2026 prototype for voice-cloning and replay threat detection with live microphone WAV streaming, MFCC/spectral checks, and jsPDF reports.</p>
+            <div class="tag-row">
+              <span>React 19</span><span>TypeScript</span><span>FastAPI</span><span>SciPy</span>
             </div>
-            <div class="tag-list">
-              <span>TypeScript</span><span>React 19</span><span>FastAPI</span><span>NumPy</span><span>SciPy</span><span>SoundFile</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/voiceguard-ai">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://github.com/SriSaiPranav07/voiceguard-ai" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- Department Dashboard -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Full-Stack Web Platform</span>
-              <span class="project-badge">TypeScript + Prisma</span>
+          <!-- 6. Department Dashboard -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Full-Stack Web</span>
+              <span class="pin-badge">TypeScript</span>
             </div>
-            <h3>CSM Department Management Dashboard</h3>
-            <p>
-              Real-time analytics and operations platform for the CSM Department at Vaagdevi College of Engineering,
-              covering KPI tracking, accreditation monitoring, placement analytics, faculty/student records, audit logs, and RBAC.
-            </p>
-            <div class="project-metrics">
-              <span><strong>Full-Stack</strong> TypeScript</span>
-              <span><strong>RBAC</strong> &amp; Audit Logs</span>
-              <span><strong>Prisma</strong> ORM</span>
+            <h3>CSM Department Dashboard</h3>
+            <p class="pin-desc">Real-time management command center for the CSM Department at Vaagdevi College of Engineering with KPI tracking, accreditation, placement analytics, and RBAC.</p>
+            <div class="tag-row">
+              <span>React</span><span>TypeScript</span><span>Express</span><span>Prisma</span>
             </div>
-            <div class="tag-list">
-              <span>React</span><span>TypeScript</span><span>Express</span><span>Prisma</span><span>Vercel</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/Department-Dashboard">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://github.com/SriSaiPranav07/Department-Dashboard" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- CodeAlpha -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Python &amp; Automation</span>
-              <span class="project-badge">Internship Suite</span>
+          <!-- 7. CodeAlpha Tasks -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Python Automation</span>
+              <span class="pin-badge">3 Utilities</span>
             </div>
-            <h3>CodeAlpha Python Automation &amp; Utility Suite</h3>
-            <p>
-              Set of three Python applications completed during the CodeAlpha internship: a File Automation Script for
-              directory organization, a Stock Portfolio Tracker for holdings analysis, and a CLI Hangman Game.
-            </p>
-            <div class="project-metrics">
-              <span><strong>3</strong> Core Utilities</span>
-              <span><strong>CLI</strong> &amp; File I/O</span>
+            <h3>CodeAlpha Python Suite</h3>
+            <p class="pin-desc">Python internship deliverables featuring a File Automation Script, Stock Portfolio Tracker, and CLI Hangman Game built with clean modular Python.</p>
+            <div class="tag-row">
+              <span>Python</span><span>File I/O</span><span>CLI</span>
             </div>
-            <div class="tag-list">
-              <span>Python</span><span>Automation</span><span>File Handling</span><span>CLI</span>
-            </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/Codealpha_tasks">
-                GitHub Repo
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/Codealpha_tasks/tree/main/File%20Automation%20Script">
-                File Automation ↗
-              </a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/Codealpha_tasks/tree/main/Stock%20Portfolio%20Tracker">
-                Stock Tracker ↗
-              </a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/Codealpha_tasks/tree/main/Hangman%20Game">
-                Hangman ↗
-              </a>
+            <div class="pin-links">
+              <a href="https://github.com/SriSaiPranav07/Codealpha_tasks" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://github.com/SriSaiPranav07/Codealpha_tasks/tree/main/File%20Automation%20Script" target="_blank" rel="noreferrer">Automation ↗</a>
+              <a href="https://github.com/SriSaiPranav07/Codealpha_tasks/tree/main/Stock%20Portfolio%20Tracker" target="_blank" rel="noreferrer">Stocks ↗</a>
+              <a href="https://github.com/SriSaiPranav07/Codealpha_tasks/tree/main/Hangman%20Game" target="_blank" rel="noreferrer">Hangman ↗</a>
             </div>
           </article>
 
-          <!-- Portfolio -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-domain">Frontend Web Engineering</span>
-              <span class="project-badge badge-live-green">Live Deployed</span>
+          <!-- 8. Portfolio -->
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <span class="pin-domain">Frontend Web</span>
+              <span class="pin-badge live-pill">Live Deployed</span>
             </div>
-            <h3>Personal AI/ML Engineering Portfolio</h3>
-            <p>
-              Responsive personal engineering portfolio built with semantic HTML5, modern CSS Grid, and vanilla JavaScript
-              with continuous deployment via GitHub and Netlify.
-            </p>
-            <div class="project-metrics">
-              <span><strong>Zero</strong> Framework Bloat</span>
-              <span><strong>Netlify</strong> Git CD</span>
-            </div>
-            <div class="tag-list">
+            <h3>Personal Portfolio</h3>
+            <p class="pin-desc">Responsive AI/ML engineering portfolio built with semantic HTML5, modern CSS, interactive starfield canvas, theme switching, and Netlify Git CD.</p>
+            <div class="tag-row">
               <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Netlify</span>
             </div>
-            <div class="project-links">
-              <a target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07/Portfolio">
-                View on GitHub
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
-              <a class="link-highlight" target="_blank" rel="noreferrer" href="https://fascinating-axolotl-dceba2.netlify.app">
-                Live Site
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
+            <div class="pin-links">
+              <a href="https://fascinating-axolotl-dceba2.netlify.app" target="_blank" rel="noreferrer" class="link-live">View Site ↗</a>
+              <a href="https://github.com/SriSaiPranav07/Portfolio" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Achievements -->
-    <section class="section section-alt" id="achievements">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">04 / ACHIEVEMENTS &amp; MILESTONES</span>
-          <h2>Hackathons &amp; Recognitions</h2>
-        </div>
+    <!-- Achievements & Hackathons -->
+    <section id="achievements" class="achievements-section">
+      <div class="section-container">
+        <h2 class="section-title-chalk centered">Hackathons &amp; Achievements :</h2>
 
         <div class="achievements-grid">
-          <article class="achievement-card">
-            <div class="ach-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            </div>
-            <span class="ach-kicker">HACKATHON WINNER</span>
+          <article class="glass-card">
+            <span class="badge-accent">HACKATHON WINNER</span>
             <h3>Gen AI Forge Hackathon</h3>
-            <p>Won the <strong>Gen AI Forge Hackathon</strong> by building and pitching an applied Generative AI solution in a competitive hackathon environment.</p>
+            <p>Won the <strong>Gen AI Forge Hackathon</strong> by designing, building, and pitching an applied Generative AI solution under competitive hackathon constraints.</p>
           </article>
 
-          <article class="achievement-card">
-            <div class="ach-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <span class="ach-kicker">HACKATHON PROTOTYPE</span>
+          <article class="glass-card">
+            <span class="badge-accent">HACKATHON PROTOTYPE</span>
             <h3>Smart India Hackathon (SIH) 2026</h3>
-            <p>Prepared <strong>VoiceGuard AI</strong> for SIH 2026 — building a full-stack React 19 + FastAPI voice-threat analysis prototype addressing deepfake scam calls with transparent acoustic indicators.</p>
+            <p>Prepared <strong>VoiceGuard AI</strong> for SIH 2026 — building a full-stack React 19 + FastAPI voice-threat analysis prototype with transparent acoustic indicators.</p>
           </article>
 
-          <article class="achievement-card">
-            <div class="ach-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <span class="ach-kicker">HACKATHON PARTICIPATION</span>
+          <article class="glass-card">
+            <span class="badge-accent">HACKATHON PARTICIPATION</span>
             <h3>2-Day Hackathon on Industry-Led Problems</h3>
-            <p>Participated in a <strong>2-Day Hackathon on Industry-Led Problems</strong>, collaborating to prototype practical software and AI solutions for real-world industry problem statements.</p>
+            <p>Participated in a <strong>2-Day Hackathon on Industry-Led Problems</strong>, collaborating to prototype practical software and AI solutions for real-world industry challenges.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">05 / TECHNICAL STACK</span>
-          <h2>Skills &amp; Technologies</h2>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card">
-            <h3>Machine Learning &amp; AI</h3>
-            <p>Supervised learning, CNN transfer learning, NLP classification, probability calibration, and explainable AI.</p>
-            <div class="tag-list">
-              <span>TensorFlow / Keras</span><span>MobileNetV2</span><span>Scikit-Learn</span><span>XGBoost</span>
-              <span>Random Forest</span><span>TF-IDF / SVM</span><span>SHAP</span><span>LIME</span><span>Grad-CAM</span>
-            </div>
-          </article>
-
-          <article class="skill-card">
-            <h3>Languages &amp; Data Science</h3>
-            <p>Data wrangling, exploratory statistical analysis, feature engineering, and interactive visual reporting.</p>
-            <div class="tag-list">
-              <span>Python 3.11</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span>
-              <span>NumPy</span><span>Pandas</span><span>SciPy</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span>
-            </div>
-          </article>
-
-          <article class="skill-card">
-            <h3>Web &amp; Backend Engineering</h3>
-            <p>Building responsive frontends, typed REST APIs, relational data layers, and interactive ML dashboards.</p>
-            <div class="tag-list">
-              <span>React 19</span><span>Express.js</span><span>FastAPI</span><span>Streamlit</span>
-              <span>Prisma ORM</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span>
-            </div>
-          </article>
-
-          <article class="skill-card">
-            <h3>Testing, MLOps &amp; Tooling</h3>
-            <p>Reproducible training pipelines, automated unit/integration testing, linting, and cloud deployment.</p>
-            <div class="tag-list">
-              <span>Pytest</span><span>Git &amp; GitHub</span><span>GitHub Actions CI</span><span>Ruff</span>
-              <span>Streamlit Cloud</span><span>Vercel</span><span>VS Code</span><span>Google Colab</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section class="section section-alt" id="education">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">06 / EDUCATION &amp; CREDENTIALS</span>
-          <h2>Academic Background</h2>
-        </div>
-
-        <div class="edu-grid">
-          <article class="edu-card">
-            <span class="edu-kicker">UNDERGRADUATE DEGREE (3RD YEAR)</span>
-            <h3>Artificial Intelligence &amp; Machine Learning (CSM)</h3>
-            <p class="edu-org">Vaagdevi College of Engineering</p>
-            <p>Focused on machine learning theory, data structures, database systems, deep learning architectures, and building real-world campus &amp; industry prototypes.</p>
-          </article>
-
-          <article class="edu-card">
-            <span class="edu-kicker">VERIFIED CREDENTIALS &amp; RESUME</span>
-            <h3>Resume &amp; Internship Documentation</h3>
-            <p class="edu-org">CodeAlpha · Zelvora Technologies · GitHub</p>
-            <p>Explore my complete resume, project documentation, and CodeAlpha internship credentials across LinkedIn and OneDrive.</p>
-            <div class="edu-actions">
-              <a class="link-inline" target="_blank" rel="noreferrer" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4">Open Resume ↗</a>
-              <a class="link-inline" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sri-sai-pranav-8ba1a8324/">LinkedIn Profile ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-card">
-          <span class="section-kicker">07 / CONNECT</span>
-          <h2>Let’s Build Something Impactful.</h2>
-          <p>
-            I’m actively seeking AI/ML and software engineering internship opportunities, research collaborations, and
-            challenging real-world engineering projects.
-          </p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sri-sai-pranav-8ba1a8324/">
-              Connect on LinkedIn
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
-            <a class="btn btn-outline" target="_blank" rel="noreferrer" href="https://github.com/SriSaiPranav07">
-              Browse GitHub
-            </a>
-            <a class="btn btn-ghost" target="_blank" rel="noreferrer" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4">
-              Download Resume
-            </a>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong class="brand-foot">A. Sri Sai Pranav</strong>
-        <p>AI/ML Student &amp; Aspiring Machine Learning Engineer · Vaagdevi College of Engineering</p>
+  <!-- Contrasting Footer / Contact (matching reference SW footer) -->
+  <footer id="contact" class="site-footer">
+    <div class="section-container footer-grid">
+      <div class="footer-left">
+        <h2>Let's Connect! <span aria-hidden="true">💬</span></h2>
+        <p>
+          I'm currently seeking an <strong>“Internship opportunity”</strong>, and I'm also open to exploring AI/ML,
+          Full-Stack, and research collaborations! If you have any questions or just want to chat, feel free to reach out.
+        </p>
+        <div class="footer-cta">
+          <a class="footer-btn" href="https://www.linkedin.com/in/sri-sai-pranav-8ba1a8324/" target="_blank" rel="noreferrer">Message on LinkedIn ↗</a>
+          <a class="footer-btn-outline" href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4" target="_blank" rel="noreferrer">View Resume ↗</a>
+        </div>
       </div>
-      <p class="footer-copy">&copy; 2026 A. Sri Sai Pranav. Engineered with clean code and verifiable AI.</p>
+
+      <div class="footer-right">
+        <h3 class="socials-heading">Socials</h3>
+        <ul class="social-icons">
+          <li>
+            <a href="https://www.linkedin.com/in/sri-sai-pranav-8ba1a8324/" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="soc-li">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SriSaiPranav07" target="_blank" rel="noreferrer" aria-label="GitHub" class="soc-gh">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://spamsms-emailclassifier.streamlit.app" target="_blank" rel="noreferrer" aria-label="Live Streamlit App" class="soc-web">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://1drv.ms/w/c/91C8AEBC38F89AC4/IQC0t-BTV4siS6JBcIp-Hv3vAeqe9RWEOEwK4U1bwlU3tIc?e=1Ia2V4" target="_blank" rel="noreferrer" aria-label="Resume" class="soc-doc">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Sri Sai Pranav. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
 
   <script src="script.js"></script>
 </body>

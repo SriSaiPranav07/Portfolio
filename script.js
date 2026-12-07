@@ -1,105 +1,136 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const siteNav = document.querySelector('.site-nav');
+// Theme toggle (dark mode default, matching reference)
+const rootEl = document.documentElement;
+const savedTheme = localStorage.getItem('theme') || 'dark';
+rootEl.classList.toggle('dark', savedTheme === 'dark');
 
-if (menuToggle && siteNav) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = siteNav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
+const toggleTheme = () => {
+  const next = rootEl.classList.contains('dark') ? 'light' : 'dark';
+  rootEl.classList.toggle('dark', next === 'dark');
+  localStorage.setItem('theme', next);
+};
+
+document.querySelectorAll('.theme-toggle').forEach((btn) => {
+  btn.addEventListener('click', toggleTheme);
+});
+
+const darkHint = document.querySelector('.dark-hint');
+if (darkHint) {
+  darkHint.addEventListener('click', () => {
+    rootEl.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+  });
+}
+
+// Mobile menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navLinksList = document.querySelector('.nav-links');
+
+if (hamburger && navLinksList) {
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinksList.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
   });
 
-  siteNav.querySelectorAll('a').forEach((link) => {
+  navLinksList.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
-      siteNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
+      navLinksList.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
     });
   });
 }
 
-// Subtle scroll-reveal for cards and timeline items
-const revealTargets = document.querySelectorAll(
-  '.timeline-item, .project-card, .achievement-card, .skill-card, .edu-card, .fact-box'
-);
+// Rotating blur-flip role text in Hero (matching reference yD animation)
+const flipWordEl = document.getElementById('flip-word');
+if (flipWordEl) {
+  const roles = [
+    'CSE-AIML Student',
+    'AI & ML Engineer',
+    'Full-Stack Developer',
+    'Passionate Programmer'
+  ];
+  let idx = 0;
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-
-  revealTargets.forEach((el) => {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
+  setInterval(() => {
+    flipWordEl.classList.add('switching');
+    setTimeout(() => {
+      idx = (idx + 1) % roles.length;
+      flipWordEl.textContent = roles[idx];
+      flipWordEl.classList.remove('switching');
+    }, 320);
+  }, 2200);
 }
 
-// Active nav link highlighting on scroll
-const sections = document.querySelectorAll('main section[id]');
-const navLinks = document.querySelectorAll('.site-nav a');
+// Subtle floating starfield particles on dark background
+const canvas = document.getElementById('starfield');
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  let particles = [];
 
-const updateActiveNav = () => {
-  const scrollPos = window.scrollY + 120;
-  let currentId = '';
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 22000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 0.6 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      a: 0.25 + Math.random() * 0.6
+    }));
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (rootEl.classList.contains('dark')) {
+      particles.forEach((p) => {
+        p.x = (p.x + p.vx + canvas.width) % canvas.width;
+        p.y = (p.y + p.vy + canvas.height) % canvas.height;
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.a})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+    requestAnimationFrame(draw);
+  };
+
+  resize();
+  draw();
+  window.addEventListener('resize', resize);
+}
+
+// Active nav link & scroll-to-top button
+const sections = document.querySelectorAll('main section[id]');
+const navAnchors = document.querySelectorAll('.nav-link[href^="#"]');
+const scrollBtn = document.getElementById('scrollTopBtn');
+
+const onScroll = () => {
+  const scrollPos = window.scrollY + 130;
+  let activeId = 'home';
 
   sections.forEach((sec) => {
     if (scrollPos >= sec.offsetTop) {
-      currentId = sec.id;
+      activeId = sec.id;
     }
   });
 
-  navLinks.forEach((link) => {
-    const target = link.getAttribute('href')?.slice(1);
-    link.classList.toggle('active', target === currentId);
+  navAnchors.forEach((a) => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
   });
+
+  if (scrollBtn) {
+    scrollBtn.classList.toggle('show', window.scrollY > 300);
+  }
 };
 
-window.addEventListener('scroll', updateActiveNav, { passive: true });
-updateActiveNav();
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-// Rotating role headline in Hero
-const roleEl = document.getElementById('typed-role');
-if (roleEl) {
-  const roles = [
-    'AI & Machine Learning Engineer',
-    'Computer Vision Developer',
-    'NLP & Predictive Analytics Builder',
-    'Full-Stack TypeScript Developer'
-  ];
-  let roleIndex = 0;
-  let charIndex = roles[0].length;
-  let deleting = false;
-
-  const tickRole = () => {
-    const current = roles[roleIndex];
-
-    if (!deleting) {
-      if (charIndex < current.length) {
-        charIndex += 1;
-        roleEl.textContent = current.slice(0, charIndex);
-        setTimeout(tickRole, 48);
-      } else {
-        deleting = true;
-        setTimeout(tickRole, 2000);
-      }
-    } else if (charIndex > 0) {
-      charIndex -= 1;
-      roleEl.textContent = current.slice(0, charIndex);
-      setTimeout(tickRole, 28);
-    } else {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      setTimeout(tickRole, 320);
-    }
-  };
-
-  setTimeout(() => {
-    deleting = true;
-    tickRole();
-  }, 2200);
+if (scrollBtn) {
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
