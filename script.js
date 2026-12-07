@@ -45,10 +45,8 @@ if (hamburger && navLinksList) {
 const flipWordEl = document.getElementById('flip-word');
 if (flipWordEl) {
   const roles = [
-    'CSE-AIML Student',
-    'AI & ML Engineer',
-    'Full-Stack Developer',
-    'Passionate Programmer'
+    'AI&ML Student',
+    'AIML Engineer'
   ];
   let idx = 0;
 
